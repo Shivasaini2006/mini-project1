@@ -119,7 +119,7 @@ col1, col2, col3, col4, col5 = st.columns(5)
 
 with col1:
     total_sales = filtered_df['Total'].sum()
-    st.metric("💰 Total Sales", f"${total_sales:,.2f}")
+    st.metric("💰 Total Sales", f"₹{total_sales:,.2f}")
 
 with col2:
     total_transactions = len(filtered_df)
@@ -127,7 +127,7 @@ with col2:
 
 with col3:
     avg_transaction = filtered_df['Total'].mean()
-    st.metric("📊 Avg Transaction", f"${avg_transaction:,.2f}")
+    st.metric("📊 Avg Transaction", f"₹{avg_transaction:,.2f}")
 
 with col4:
     total_quantity = filtered_df['Quantity'].sum()
@@ -151,10 +151,10 @@ with col_left:
         y='Total',
         color='Total',
         color_continuous_scale='Blues',
-        labels={'Total': 'Total Sales ($)', 'Branch': 'Branch'},
+        labels={'Total': 'Total Sales (₹)', 'Branch': 'Branch'},
         text='Total'
     )
-    fig_branch.update_traces(texttemplate='$%{text:.2s}', textposition='outside')
+    fig_branch.update_traces(texttemplate='₹%{text:.2s}', textposition='outside')
     fig_branch.update_layout(showlegend=False, height=400)
     st.plotly_chart(fig_branch, use_container_width=True)
 
@@ -169,10 +169,10 @@ with col_right:
         orientation='h',
         color='Total',
         color_continuous_scale='Greens',
-        labels={'Total': 'Total Sales ($)', 'Product line': 'Product Line'},
+        labels={'Total': 'Total Sales (₹)', 'Product line': 'Product Line'},
         text='Total'
     )
-    fig_product.update_traces(texttemplate='$%{text:.2s}', textposition='outside')
+    fig_product.update_traces(texttemplate='₹%{text:.2s}', textposition='outside')
     fig_product.update_layout(showlegend=False, height=400)
     st.plotly_chart(fig_product, use_container_width=True)
 
@@ -214,7 +214,7 @@ fig_timeline = px.line(
     daily_sales, 
     x='Date', 
     y='Total',
-    labels={'Total': 'Total Sales ($)', 'Date': 'Date'},
+    labels={'Total': 'Total Sales (₹)', 'Date': 'Date'},
     markers=True
 )
 fig_timeline.update_traces(line_color='#1f77b4', line_width=2)
@@ -233,7 +233,7 @@ with col_left3:
         y='Total',
         color='Total',
         color_continuous_scale='Viridis',
-        labels={'Total': 'Total Sales ($)', 'Hour': 'Hour of Day'}
+        labels={'Total': 'Total Sales (₹)', 'Hour': 'Hour of Day'}
     )
     fig_hour.update_layout(showlegend=False, height=400)
     st.plotly_chart(fig_hour, use_container_width=True)
@@ -250,7 +250,7 @@ with col_right3:
         y='Total',
         color='Total',
         color_continuous_scale='Oranges',
-        labels={'Total': 'Total Sales ($)', 'Day': 'Day of Week'}
+        labels={'Total': 'Total Sales (₹)', 'Day': 'Day of Week'}
     )
     fig_day.update_layout(showlegend=False, height=400)
     st.plotly_chart(fig_day, use_container_width=True)
@@ -267,10 +267,10 @@ with col_g1:
         y='Total',
         color='Gender',
         color_discrete_map={'Male': '#636EFA', 'Female': '#EF553B'},
-        labels={'Total': 'Total Sales ($)', 'Gender': 'Gender'},
+        labels={'Total': 'Total Sales (₹)', 'Gender': 'Gender'},
         text='Total'
     )
-    fig_gender.update_traces(texttemplate='$%{text:.2s}', textposition='outside')
+    fig_gender.update_traces(texttemplate='₹%{text:.2s}', textposition='outside')
     fig_gender.update_layout(height=400)
     st.plotly_chart(fig_gender, use_container_width=True)
 
@@ -283,7 +283,7 @@ with col_g2:
         color='Gender',
         barmode='group',
         color_discrete_map={'Male': '#636EFA', 'Female': '#EF553B'},
-        labels={'Total': 'Total Sales ($)', 'Product line': 'Product Line'}
+        labels={'Total': 'Total Sales (₹)', 'Product line': 'Product Line'}
     )
     fig_gender_product.update_layout(height=400)
     st.plotly_chart(fig_gender_product, use_container_width=True)
